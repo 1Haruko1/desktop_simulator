@@ -1,13 +1,158 @@
-body {
+* {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+.desktop {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.background {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+/* Стили для иконок на рабочем столе */
+.icon {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  text-align: center;
+  user-select: none;
+  transition: opacity 0.3s, transform 0.2s;
+  z-index: 10;
+}
+
+.icon.dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+}
+
+.icon-image {
+  font-size: 2rem;
+  margin-bottom: 5px;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.icon-text {
+  font-size: 0.8rem;
+  color: white;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+
+/* Стили для окон (общие) */
+.window {
+  position: absolute;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 20;
+}
+
+.window-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  background: #f0f0f0;
+  cursor: move;
+  user-select: none;
+  border-bottom: 1px solid #ddd;
+}
+
+.window-header span {
+  font-weight: 500;
+  color: #333;
+}
+
+.window-header button {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #666;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.window-header button:hover {
+  color: #333;
+}
+
+.window-content {
+  padding: 15px;
+  height: calc(100% - 50px);
+  overflow-y: auto;
+}
+
+/* Стили для окна Блокнота */
+.window.notepad {
+  width: 500px !important;
+  height: 400px !important;
+}
+
+.window.notepad .window-content {
+  padding: 0;
+}
+
+.window.notepad textarea {
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  resize: none;
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  border: none;
+  outline: none;
+  background-color: #f9f9f9;
+  color: #333;
+  caret-color: #007bff;
+}
+
+/* Адаптация для маленьких экранов */
+@media (max-width: 768px) {
+  .icon {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .icon-image {
+    font-size: 1.5rem;
+    margin-bottom: 3px;
+  }
+  
+  .icon-text {
+    font-size: 0.7rem;
+  }
+  
+  .window {
+    width: 90vw !important;
+    height: 70vh !important;
+    left: 5vw !important;
+    top: 10vh !important;
+  }
+}
+.window.game h3 {
+  margin: 0 0 20px;
+  font-size: 18px;
+  color: #333;
+}
+
+.window.game input {
+  text-align: center;
+}
+
+.window.game button:hover {
+  opacity: 0.9;
 }
