@@ -13,8 +13,9 @@ const GameWindow = ({ x, y, onClose, setX, setY }) => {
 
   // Хук для drag-and-drop
   const [{ isDragging }, setDragRef] = useDrag({
-    type: 'WINDOW',
+    type: 'box',
     item: { x, y },
+    canDrag: true,
     collect: (monitor) => ({
       isDragging: monitor.isDragging(),
     }),

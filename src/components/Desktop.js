@@ -4,6 +4,7 @@ import { HTML5Backend } from 'react-dnd-html5-backend';
 import Icon from './Icon';
 import NotepadWindow from './NotepadWindow';
 import GameWindow from './GameWindow';
+import Clock from './Clock';
 
 const Desktop = () => {
   const [windows, setWindows] = useState([]);
@@ -103,6 +104,7 @@ const Desktop = () => {
 
   return (
     <DndProvider backend={HTML5Backend}>
+
       <div className="desktop">
         <div className="background" />
         {icons.map((icon) => (
@@ -172,9 +174,9 @@ const Desktop = () => {
             );
           }
         })}
+        <Clock />
       </div>
     </DndProvider>
-  );
-};
-
+  )
+}
 export default Desktop;
